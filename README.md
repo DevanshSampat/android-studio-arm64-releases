@@ -32,6 +32,7 @@ Google publishes Android Studio for Windows on x64 only. This build runs nativel
 - **Android Studio's own code** is Google's official Rabbit 3 RC 2 release, unchanged. Its Java code is the same on every platform.
 - **Everything that loads into the IDE process is ARM64:** the JetBrains Runtime (Java 25), the launcher and its helpers, and the native libraries for JNA, Skiko, pty4j and SQLite. These come from JetBrains' IntelliJ IDEA for Windows ARM64 on the same platform build (262.10968.63), so each one matches the Java code that calls it.
 - **Layoutlib** (XML and Compose previews) uses ARM64 builds of `layoutlib_jni.dll` and `libandroid_runtime.dll`, compiled from AOSP in [layoutlib-windows-arm64](https://github.com/DevanshSampat/layoutlib-windows-arm64).
+- **Robolectric** unit tests (native graphics, fonts, HWUI and SQLite) run natively on ARM64 through a bundled runtime loader and Gradle init script that reuse Layoutlib's `libandroid_runtime.dll`.
 - **Device frames** are converted from WebP to PNG data, because Studio's WebP decoder is x64 only.
 - The About screen says "Unofficial Windows ARM64 build".
 
