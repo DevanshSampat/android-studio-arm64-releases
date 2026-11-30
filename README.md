@@ -36,10 +36,10 @@ Google publishes Android Studio for Windows on x64 only. This build runs nativel
 - **Robolectric** unit tests (native graphics, fonts, HWUI and SQLite) run natively on ARM64 through a bundled runtime loader and Gradle init script that reuse Layoutlib's `libandroid_runtime.dll`.
 - **Device mirroring** of physical phones over USB or Wi-Fi uses ARM64 builds of FFmpeg 7.1.1 and its JavaCPP bindings, which Google ships for x64 only.
 - **Running Devices** converts emulator frames with an ARM64 build of `image_converter.dll`, so Studio doesn't fall back to its slow Java loop.
-- **Device frames** are converted from WebP to PNG data, because Studio's WebP decoder is x64 only.
+- **WebP images** open, and Convert to WebP works, through an ARM64 build of libwebp 1.6.0 with the JNI wrapper Studio uses (`webp_jni.dll`).
 - The About screen says "Unofficial Windows ARM64 build".
 
-Some tools Studio starts as separate programs stay x64 and run under Windows' x64 emulation: LLDB, clangd, simpleperf, the trace processor, and the local model server in the Gemini plugin. Five x64-only libraries can't load into an ARM64 process, so the features that need them don't work: WebP image decoding (`webp_jni.dll`), simpleperf report parsing (`libsimpleperf_report.dll`), an object-tagging profiler agent (`jni_object_tagger.dll`), whatever uses `video_decoder.dll`, which is new in Rabbit 2, and font sanitizing (`ots_jni.dll`), which is new in Rabbit 3.
+Some tools Studio starts as separate programs stay x64 and run under Windows' x64 emulation: LLDB, clangd, simpleperf, the trace processor, and the local model server in the Gemini plugin. Four x64-only libraries can't load into an ARM64 process, so the features that need them don't work: simpleperf report parsing (`libsimpleperf_report.dll`), an object-tagging profiler agent (`jni_object_tagger.dll`), whatever uses `video_decoder.dll`, which is new in Rabbit 2, and font sanitizing (`ots_jni.dll`), which is new in Rabbit 3.
 
 The assembly script is `installer/assemble_studio.py` in [android-emulator-windows-arm64](https://github.com/DevanshSampat/android-emulator-windows-arm64).
 
