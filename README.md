@@ -30,6 +30,7 @@ If a build then fails with "Supplied javaHome must be a valid directory", delete
 Google publishes Android Studio for Windows on x64 only. This build runs natively on ARM64:
 
 - **Android Studio's own code** is Google's official Rabbit 3 RC 2 release, unchanged. Its Java code is the same on every platform.
+- **Compose tool windows**, such as the Gemini agent panel, render through Direct3D 12 straight to the screen at your display's refresh rate (120 Hz on most Snapdragon X laptops). Studio normally copies each of their frames through the CPU into Swing, which held them near 60 fps with stutter on ARM64. This takes one launch option and a one-string change in JetBrains' Jewel library.
 - **Everything that loads into the IDE process is ARM64:** the JetBrains Runtime (Java 25), the launcher and its helpers, and the native libraries for JNA, Skiko, pty4j and SQLite. These come from JetBrains' IntelliJ IDEA for Windows ARM64 on the same platform build (262.10968.63), so each one matches the Java code that calls it.
 - **Layoutlib** (XML and Compose previews) uses ARM64 builds of `layoutlib_jni.dll` and `libandroid_runtime.dll`, compiled from AOSP in [layoutlib-windows-arm64](https://github.com/DevanshSampat/layoutlib-windows-arm64).
 - **Robolectric** unit tests (native graphics, fonts, HWUI and SQLite) run natively on ARM64 through a bundled runtime loader and Gradle init script that reuse Layoutlib's `libandroid_runtime.dll`.
