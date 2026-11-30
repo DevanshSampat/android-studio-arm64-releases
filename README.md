@@ -39,7 +39,7 @@ Google publishes Android Studio for Windows on x64 only. This build runs nativel
 - **WebP images** open, and Convert to WebP works, through an ARM64 build of libwebp 1.6.0 with the JNI wrapper Studio uses (`webp_jni.dll`).
 - The About screen says "Unofficial Windows ARM64 build".
 
-Some tools Studio starts as separate programs stay x64 and run under Windows' x64 emulation: LLDB, clangd, simpleperf, the trace processor, and the local model server in the Gemini plugin. Four x64-only libraries can't load into an ARM64 process, so the features that need them don't work: simpleperf report parsing (`libsimpleperf_report.dll`), an object-tagging profiler agent (`jni_object_tagger.dll`), whatever uses `video_decoder.dll`, which is new in Rabbit 2, and font sanitizing (`ots_jni.dll`), which is new in Rabbit 3.
+Some tools Studio starts as separate programs stay x64 and run under Windows' x64 emulation: LLDB, clangd, simpleperf, the trace processor, and the local model server in the Gemini plugin. These still work, only more slowly; CPU recordings, for example, are converted by the x64 `simpleperf.exe`. Three x64-only libraries can't load into an ARM64 process, so the features that need them don't work: an object-tagging profiler agent (`jni_object_tagger.dll`), whatever uses `video_decoder.dll`, which is new in Rabbit 2, and font sanitizing (`ots_jni.dll`), which is new in Rabbit 3.
 
 The assembly script is `installer/assemble_studio.py` in [android-emulator-windows-arm64](https://github.com/DevanshSampat/android-emulator-windows-arm64).
 
