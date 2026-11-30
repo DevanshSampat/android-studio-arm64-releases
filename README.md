@@ -34,13 +34,14 @@ Google publishes Android Studio for Windows on x64 only. This build runs nativel
 - **Everything that loads into the IDE process is ARM64:** the JetBrains Runtime (Java 25), the launcher and its helpers, and the native libraries for JNA, Skiko, pty4j and SQLite. These come from JetBrains' IntelliJ IDEA for Windows ARM64 on the same platform build (262.10968.63), so each one matches the Java code that calls it.
 - **Layoutlib** (XML and Compose previews) uses ARM64 builds of `layoutlib_jni.dll` and `libandroid_runtime.dll`, compiled from AOSP in [layoutlib-windows-arm64](https://github.com/DevanshSampat/layoutlib-windows-arm64).
 - **Robolectric** unit tests (native graphics, fonts, HWUI and SQLite) run natively on ARM64 through a bundled runtime loader and Gradle init script that reuse Layoutlib's `libandroid_runtime.dll`.
-- **Device mirroring** of physical phones over USB or Wi-Fi uses ARM64 builds of FFmpeg 7.1.1 and its JavaCPP bindings, which Google ships for x64 only.
+- **Device mirroring** of physical phones over USB or Wi-Fi decodes on the GPU through an ARM64 build of Google's Media Foundation decoder (`video_decoder.dll`) for H.264, HEVC, VP8 and VP9, and uses ARM64 builds of FFmpeg 7.1.1 and its JavaCPP bindings, which Google ships for x64 only, for everything else.
 - **Running Devices** converts emulator frames with an ARM64 build of `image_converter.dll`, so Studio doesn't fall back to its slow Java loop.
 - **WebP images** open, and Convert to WebP works, through an ARM64 build of libwebp 1.6.0 with the JNI wrapper Studio uses (`webp_jni.dll`).
 - **Font previews** work through an ARM64 build of the OpenType Sanitizer (OTS 9.3.0, `ots_jni.dll`), which Studio runs every font file through before showing it.
+- The standalone Profiler launcher (`bin\profiler.exe`) and the agent Studio uses to measure its own memory (`jni_object_tagger.dll`) are ARM64 too.
 - The About screen says "Unofficial Windows ARM64 build".
 
-Some tools Studio starts as separate programs stay x64 and run under Windows' x64 emulation: LLDB, clangd, simpleperf, the trace processor, and the local model server in the Gemini plugin. These still work, only more slowly; CPU recordings, for example, are converted by the x64 `simpleperf.exe`. Two x64-only libraries can't load into an ARM64 process: `jni_object_tagger.dll`, which Studio uses only to diagnose its own memory use, and `video_decoder.dll`, which is new in Rabbit 2; device mirroring decodes with FFmpeg instead.
+Some tools Studio starts as separate programs stay x64 and run under Windows' x64 emulation: LLDB, clangd, simpleperf, the trace processor, and the local model server in the Gemini plugin. These still work, only more slowly; CPU recordings, for example, are converted by the x64 `simpleperf.exe`. Nothing Studio loads into its own process is x64.
 
 The assembly script is `installer/assemble_studio.py` in [android-emulator-windows-arm64](https://github.com/DevanshSampat/android-emulator-windows-arm64).
 
