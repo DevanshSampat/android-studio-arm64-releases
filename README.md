@@ -6,7 +6,7 @@ This repository publishes a native build of Android Studio for **Windows on ARM*
 
 ## Download
 
-Get `AndroidStudio-2026.2.3-Windows-ARM64-Setup.exe` (about 1.5 GB) from the [latest release](https://github.com/DevanshSampat/android-studio-arm64-releases/releases/latest). It installs Android Studio Rabbit 3 (2026.2.3 RC 2) and the Android Emulator.
+Get `AndroidStudio-2026.2.3-Windows-ARM64-Setup.exe` (about 1.5 GB) from the [latest release](https://github.com/DevanshSampat/android-studio-arm64-releases/releases/latest). It installs Android Studio Rabbit 3 (2026.2.3) and the Android Emulator.
 
 The installer isn't signed with a commercial certificate, so SmartScreen may say it "prevented an unrecognized app from starting". Choose **More info**, then **Run anyway**. Or unblock it first in PowerShell:
 
@@ -29,7 +29,7 @@ If a build then fails with "Supplied javaHome must be a valid directory", delete
 
 Google publishes Android Studio for Windows on x64 only. This build runs natively on ARM64:
 
-- **Android Studio's own code** is Google's official Rabbit 3 RC 2 release, unchanged. Its Java code is the same on every platform.
+- **Android Studio's own code** is Google's official Rabbit 3 release, unchanged. Its Java code is the same on every platform.
 - **Compose tool windows**, such as the Gemini agent panel, render through Direct3D 12 straight to the screen at your display's refresh rate (120 Hz on most Snapdragon X laptops). Studio normally copies each of their frames through the CPU into Swing, which held them near 60 fps with stutter on ARM64. This takes one launch option and a one-string change in JetBrains' Jewel library.
 - **Everything that loads into the IDE process is ARM64:** the JetBrains Runtime (Java 25), the launcher and its helpers, and the native libraries for JNA, Skiko, pty4j and SQLite. These come from JetBrains' IntelliJ IDEA for Windows ARM64 on the same platform build (262.10968.63), so each one matches the Java code that calls it.
 - **Layoutlib** (XML and Compose previews) uses ARM64 builds of `layoutlib_jni.dll` and `libandroid_runtime.dll`, compiled from AOSP in [layoutlib-windows-arm64](https://github.com/DevanshSampat/layoutlib-windows-arm64).
@@ -39,9 +39,10 @@ Google publishes Android Studio for Windows on x64 only. This build runs nativel
 - **WebP images** open, and Convert to WebP works, through an ARM64 build of libwebp 1.6.0 with the JNI wrapper Studio uses (`webp_jni.dll`).
 - **Font previews** work through an ARM64 build of the OpenType Sanitizer (OTS 9.3.0, `ots_jni.dll`), which Studio runs every font file through before showing it.
 - The standalone Profiler launcher (`bin\profiler.exe`) and the agent Studio uses to measure its own memory (`jni_object_tagger.dll`) are ARM64 too.
+- **The tools Studio starts as separate programs** are ARM64 as well: clangd (C/C++ code analysis) and LLDB (the native debugger) from JetBrains' CLion for Windows ARM64 on the same platform build; the Profiler's trace processor and trace converter, built from the same Perfetto sources Google uses; and the Gemini plugin's local model server, llama.cpp's own Windows ARM64 release of the version Google ships.
 - The About screen says "Unofficial Windows ARM64 build".
 
-Some tools Studio starts as separate programs stay x64 and run under Windows' x64 emulation: LLDB, clangd, simpleperf, the trace processor, and the local model server in the Gemini plugin. These still work, only more slowly; CPU recordings, for example, are converted by the x64 `simpleperf.exe`. Nothing Studio loads into its own process is x64.
+One tool stays x64 and runs under Windows' x64 emulation: `simpleperf.exe`, which converts native CPU recordings in the Profiler. It still works, only more slowly. Nothing Studio loads into its own process is x64.
 
 The assembly script is `installer/assemble_studio.py` in [android-emulator-windows-arm64](https://github.com/DevanshSampat/android-emulator-windows-arm64).
 
